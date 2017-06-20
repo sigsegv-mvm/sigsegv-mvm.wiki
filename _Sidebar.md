@@ -1,5 +1,6 @@
-- **[[PopFile Mods: WaveSchedule|PopFile-Mods:-WaveSchedule]]**
-- **[[PopFile Mods: Mission|PopFile-Mods:-Mission]]**
-- **[[PopFile Mods: Wave|PopFile-Mods:-Wave]]**
-- **[[PopFile Mods: Tank|PopFile-Mods:-Tank]]**
-- **[[PopFile Mods: TFBot|PopFile-Mods:-TFBot]]**
+### Documentation for PopFile Parameter Mods:
+- **[[WaveSchedule|PopFile-Mods:-WaveSchedule]]**
+- **[[Mission|PopFile-Mods:-Mission]]**
+- **[[Wave|PopFile-Mods:-Wave]]**
+- **[[Tank|PopFile-Mods:-Tank]]**
+- **[[TFBot|PopFile-Mods:-TFBot]]**
