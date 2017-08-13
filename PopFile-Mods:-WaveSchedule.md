@@ -198,7 +198,7 @@ Enables a sigsegv mod for the duration of the mission via changing the value of 
 
 If set to 1, then players on the server can type the command `jointeam blue` into their console window, and the server will allow them to join the blue team, instead of forcing them to stay on either red team or spectator (as is the case normally).
 
-(No, it's not possible to enable the blue team button in the team selection menu; that button is hardcoded in the client to be disabled when the game is in MvM mode, and there's really no effective way around that from the server side.)				
+(No, it's not possible to enable the blue team button in the team selection menu; that button is hardcoded in the client to be disabled when the game is in MvM mode, and there's really no effective way around that from the server side.)	
 
 AllowJoinTeamBlueMax
 --------------------
@@ -207,6 +207,24 @@ Integer (no limits); default: -1
 When `AllowJoinTeamBlue` is enabled, this sets the maximum number of human players that will be allowed to join blue team at any given time, via changing the value of console variable `sig_mvm_jointeam_blue_allow_max`.
 
 When set to -1, no limit is enforced.
+
+BluHumanFlagPickup
+------------------
+Boolean (0 or 1); default: 0
+
+When `AllowJoinTeamBlue` is enabled, this controls whether human players on blue team will be permitted to pick up the flag when they touch it.
+
+This parameter simply controls the value of console variable `sig_mvm_bluhuman_flag_pickup`.
+
+BluHumanFlagCapture
+-------------------
+Boolean (0 or 1); default: 0
+
+When `AllowJoinTeamBlue` is enabled, this controls whether human players on blue team that are carrying the flag will be permitted to trigger a capture when they touch the capture zone.
+
+If `BluHumanFlagPickup` is enabled but `BluHumanFlagCapture` is disabled, then blue human players can carry the flag to the bomb hatch, but must then drop it (with `dropitem`) and allow a bot to pick it up and do the capture.
+
+This parameter simply controls the value of console variable `sig_mvm_bluhuman_flag_capture`.
 
 EnableDominations
 -----------------
