@@ -234,6 +234,14 @@ Enables a sigsegv mod for the duration of the mission via changing the value of 
 
 If set to 1, then domination and revenge will be enabled. Typically it's disabled during MvM mode.
 
+CustomUpgradesFile
+------------------
+String specifying custom MvM upgrades file path.
+
+Causes the game to use the specified custom MvM upgrades file for the duration of the mission. When the mission concludes, the upgrades file will be reverted to whichever file was in use before the mission was loaded (whether that be the default `scripts/items/mvm_upgrades.txt` file, or a custom upgrades file set via a mechanism like `ent_fire gamerules SetCustomUpgradesFile "scripts/items/mvm_upgrades_supercustom.txt"`).
+
+The file is implicitly assumed to be located within `scripts/items/`, and so the path should therefore be written *without* the `scripts/items/` prefix; i.e. if you want the game to use `scripts/items/mvm_upgrades_supercustom.txt`, you should use the line `CustomUpgradesFile "mvm_upgrades_supercustom.txt" [$SIGSEGV]`.
+
 DisableSound
 ------------
 String specifying sound script name.
