@@ -226,6 +226,18 @@ If `BluHumanFlagPickup` is enabled but `BluHumanFlagCapture` is disabled, then b
 
 This parameter simply controls the value of console variable `sig_mvm_bluhuman_flag_capture`.
 
+SetCreditTeam
+-------------
+Integer; default: 0
+
+Enables a sigsegv mod for the duration of the mission via changing the value of console variable `sig_mvm_set_credit_team`.
+
+You can use this parameter to set the team which is allowed to pick up currency packs and be given credits in Mann vs Machine mode. In normal MvM play, only players on red team are allowed to touch and collect currency packs; and red team players are the ones who are given credits whenever they are collected or otherwise given out.
+
+Setting this parameter to 3 (the team number for blue team) makes it so that the players on blue team, rather than red team, are the ones who are allowed to pick up and earn credits.
+
+Setting this parameter to 2 (the team number for red team) should result in essentially no difference from normal MvM credit rules, but with one exception: it allows bots on red team to touch and collect currency packs (something which the game ordinarily disallows them from doing).
+
 EnableDominations
 -----------------
 Boolean (0 or 1); default: 0
