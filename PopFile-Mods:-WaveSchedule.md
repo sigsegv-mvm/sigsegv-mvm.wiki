@@ -258,7 +258,7 @@ DisableSound
 ------------
 String specifying sound script name.
 
-Disables a particular sound from being played. Must be specified as a sound script name, not a sound file name (e.g. `music.mvm_end_mid_wave`, not `sound/music/mvm_end_mid_wave.wav`).
+Disables a particular sound from being played. Must be specified as a sound script name, not a sound file name (e.g. `"music.mvm_end_mid_wave"`, not `"sound/music/mvm_end_mid_wave.wav"`).
 
 Can be specified multiple times to disable multiple sounds.
 
