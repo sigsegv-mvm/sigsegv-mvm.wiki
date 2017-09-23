@@ -147,6 +147,8 @@ For the more obscure items (anything that's not primary/secondary/melee), look u
 
 The `Model` value is a path to a model file.
 
+The custom model will be automatically precached for you by the mod.
+
 **Example:**
 ```
 TFBot
