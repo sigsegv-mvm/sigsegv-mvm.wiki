@@ -244,7 +244,27 @@ Boolean (0 or 1); default: 0
 
 Enables a sigsegv mod for the duration of the mission via changing the value of console variable `sig_mvm_dominations`.
 
-If set to 1, then domination and revenge will be enabled. Typically it's disabled during MvM mode.
+If set to 1, then domination and revenge will be enabled. Typically it's disabled during MvM mode.	
+
+RobotLimit
+----------
+Integer (minimum 0); default: 22
+
+This alters the maximum number of robots that the MvM population manager will allow to be active at once. Normally, this limit is fixed at 22 and cannot be altered.
+
+Note that changing this limit (up or down) can cause unintuitive changes to the timing and order of the wave spawns in a mission, since it's not uncommon for the number of bots that are able to spawn at a given moment to be limited by the overall robot limit, rather than just by the `WaveSpawn` parameters themselves.
+
+It's also worth noting that after robots are killed, the game waits 5 seconds before it moves those bots back into the pool of spectator bots that are eligible to be re-spawned as "new" robots for later wave spawns. So decreasing the robot limit raises the likelihood that wave spawns might be delayed somewhat while they wait for dead bots to move to spectator; and increasing the robot limit raises the likelihood that wave spawns will have enough spectator bots available to spawn immediately, without waiting.
+
+Decreasing the robot limit too much has the potential to make certain missions get stuck: if a particular subwave of the mission requires that X bots be spawned at once to proceed, and it turns out that it's never actually realistically possible for X bots to spawn due to the overall robot limit having been lowered, then that subwave may never spawn, preventing the mission from progressing past that point.
+
+Increasing the robot limit can be generally desirable, up to a point. MvM servers have 32 total player slots available; yet 6 humans and 22 robots adds up to just 28 slots, which leaves 4 slots extra. So increasing the limit up to, say, 26 (or 25, to still leave a slot free for a human spectator) should generally be safe, and allows for mission designs where 22 robots *just aren't quite enough* for whatever reason.
+
+Going *even higher* than 26 is possible, though it restricts the number of human defenders that can join the server. But if you have an unconventional mission where, for example, blue and red robots battle it out and all humans are meant to just spectate the chaos via SourceTV, then raising the limit to ~31 could make sense. (Note that SourceTV spectators, unlike regular spectators, *do not* take up player slots on the server.) Setting the robot limit higher than 32 is idiotic and won't result in anything useful whatsoever.
+
+Note that, due to a bug fix implemented on my servers, robots that are on red team via having `TF_COND_REPROGRAMMED` applied to them *do count toward the robot limit*. This is necessary: without this change, the population manager would mistakenly allow many more than 22 robots to be active at once (since it was only counting up spectator and blue-team bots to determine if the limit had been reached), which would eventually result in all of the player slots being filled and human players being unable to join the server.
+
+This parameter simply controls the value of console variable `sig_mvm_robot_limit_override`. (For this to have an effect, the `MvM:Robot_Limit` mod must be enabled; i.e. `sig_mvm_robot_limit 1`.)
 
 CustomUpgradesFile
 ------------------
