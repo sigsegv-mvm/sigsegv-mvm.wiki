@@ -300,9 +300,15 @@ ItemWhitelist
 -------------
 Block containing multiple string lines; see example below.
 
-If this block is present, then when players on red team spawn, they will only be allowed to have items that match the whitelist.
+If this block is present, then when players on red team spawn, they will only be allowed to have items that match the entries in the whitelist. The block should contain one or more entries describing items to be allowed. There are a few different entry types, which are described below.
 
-The block should contain a list of *entity classnames* of items that you would like to allow players to spawn with. Generally these classnames directly correspond to the `"item_class"` field in the item schema.
+`Classname` entries will apply to items whose entity classname matches the given value. Generally these classnames directly correspond to the `"item_class"` field in the item's definition in the item schema.
+
+`Name` entries will apply to items whose `"name"` field in the item definition in the item schema matches the given value.
+
+`DefIndex` entries will apply to items whose item definition index number in the item schema matches the given value.
+
+Be careful: stock weapons typically have *two* separate entries in the item schema (with two different item definition indexes), called `"TF_WEAPON_WHATEVER"` and `"Upgradeable TF_WEAPON_WHATEVER"`. The former entry is for the Normal-quality, truly-stock weapon that you always have for free no matter what; the latter entry is for other variants of that stock weapon that you can obtain, such as a Strange-quality version. Other weapon variants, like Festive versions, also have their own separate item definitions.
 
 It's fine to use both `ItemWhitelist` and `ItemBlacklist` at the same time; if you do so, then items will only be allowed if they pass both checks (i.e. the item is in the whitelist and is also not in the blacklist).
 
@@ -312,10 +318,15 @@ WaveSchedule
 {
     ItemWhitelist [$SIGSEGV]
     {
-        Allowed "tf_wearable"                   // <-- allow cosmetics
-        Allowed "tf_weapon_sniperrifle"         // <-- allow most sniper rifles
-        Allowed "tf_weapon_sniperrifle_decap"   // <-- also allow the Bazaar Bargain (different classname)
-        Allowed "tf_weapon_sniperrifle_classic" // <-- also allow the Classic        (different classname)
+        Classname "tf_wearable"                   // <-- allow all cosmetics
+        Name      "TF_WEAPON_MEDIGUN"             // <-- allow the stock Medigun (the Normal quality base item)
+        Name      "Upgradeable TF_WEAPON_MEDIGUN" // <-- allow the stock Medigun (other qualities: Strange etc)
+        Name      "Festive Medigun 2011"          // <-- allow the stock Medigun (the Festive version)
+        Name      "The Kritzkrieg"                // <-- allow the Kritzkrieg
+        Name      "The Quick-Fix"                 // <-- allow the Quick-Fix
+        Name      "The Vaccinator"                // <-- allow the Vaccinator
+        DefIndex  305                             // <-- allow item #305 (The Crusader's Crossbow)
+        DefIndex  1079                            // <-- allow item #1079 (Festive Crusader's Crossbow)
         // no other items will be allowed
     }
     
@@ -327,9 +338,15 @@ ItemBlacklist
 -------------
 Block containing multiple string lines; see example below.
 
-If this block is present, then when players on red team spawn, they will not be allowed to have items that match the blacklist.
+If this block is present, then when players on red team spawn, they will only be allowed to have items that *do not* match the entries in the whitelist. The block should contain one or more entries describing items to be disallowed. There are a few different entry types, which are described below.
 
-The block should contain a list of *entity classnames* of items that you would like to disallow players from spawning with. Generally these classnames directly correspond to the `"item_class"` field in the item schema.
+`Classname` entries will apply to items whose entity classname matches the given value. Generally these classnames directly correspond to the `"item_class"` field in the item's definition in the item schema.
+
+`Name` entries will apply to items whose `"name"` field in the item definition in the item schema matches the given value.
+
+`DefIndex` entries will apply to items whose item definition index number in the item schema matches the given value.
+
+Be careful: stock weapons typically have *two* separate entries in the item schema (with two different item definition indexes), called `"TF_WEAPON_WHATEVER"` and `"Upgradeable TF_WEAPON_WHATEVER"`. The former entry is for the Normal-quality, truly-stock weapon that you always have for free no matter what; the latter entry is for other variants of that stock weapon that you can obtain, such as a Strange-quality version. Other weapon variants, like Festive versions, also have their own separate item definitions.
 
 It's fine to use both `ItemWhitelist` and `ItemBlacklist` at the same time; if you do so, then items will only be allowed if they pass both checks (i.e. the item is in the whitelist and is also not in the blacklist).
 
@@ -339,10 +356,16 @@ WaveSchedule
 {
     ItemBlacklist [$SIGSEGV]
     {
-        Disallowed "tf_powerup_bottle"       // <-- disallow canteens
-        Disallowed "tf_weapon_spellbook"     // <-- disallow spellbook magazines
-        Disallowed "tf_wearable_demoshield"  // <-- disallow demoman shields
-        Disallowed "tf_weapon_laser_pointer" // <-- disallow the Wrangler
+        Classname "tf_wearable"                   // <-- disallow all cosmetics
+        Name      "TF_WEAPON_MEDIGUN"             // <-- disallow the stock Medigun (the Normal quality base item)
+        Name      "Upgradeable TF_WEAPON_MEDIGUN" // <-- disallow the stock Medigun (other qualities: Strange etc)
+        Name      "Festive Medigun 2011"          // <-- disallow the stock Medigun (the Festive version)
+        Name      "The Kritzkrieg"                // <-- disallow the Kritzkrieg
+        Name      "The Quick-Fix"                 // <-- disallow the Quick-Fix
+        Name      "The Vaccinator"                // <-- disallow the Vaccinator
+        DefIndex  305                             // <-- disallow item #305 (The Crusader's Crossbow)
+        DefIndex  1079                            // <-- disallow item #1079 (Festive Crusader's Crossbow)
+        // all other items will be allowed
     }
     
     // ...
