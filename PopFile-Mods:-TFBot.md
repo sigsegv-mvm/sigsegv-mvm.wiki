@@ -258,8 +258,6 @@ HomingRockets
 -------------
 Block containing multiple sub-keys; see example below.
 
-**Enable**: boolean (0 or 1); default: 0. Set to 1 to enable enemy-seeking rockets for this bot.
-
 **IgnoreDisguisedSpies**: boolean (0 or 1); default: 1. Set to 0 to allow the rockets to seek out spies who are disguised.
 
 **IgnoreStealthedSpies**: boolean (0 or 1); default: 1. Set to 0 to allow the rockets to seek out spies who are cloaked.
@@ -278,7 +276,6 @@ TFBot
     
     HomingRockets [$SIGSEGV]
     {
-        Enable               1 // <-- turn it on
         IgnoreDisguisedSpies 1 // <-- don't home in on disguised spies
         IgnoreStealthedSpies 1 // <-- don't home in on invisible spies
         
