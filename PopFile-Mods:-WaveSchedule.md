@@ -80,14 +80,6 @@ Note that this is *extremely* hacky and involves a truly *incredible* amount of 
 
 Also note that the loss condition is currently unimplemented.
 
-RedTeamWipeCausesWaveLoss
--------------------------
-Boolean (0 or 1); default: 0
-
-If set to 1, then if all *non-bot* players on red team are dead at any point during a running wave, the wave will be considered lost. (In other words: the moment a red-team wipe occurs, effects will occur that are effectively identical to if the bomb had been deployed.)
-
-Exception: if red team doesn't actually contain any human players at all, then this parameter will be ignored. (So an all-bot red team is effectively exempt from the rule.)
-
 MedievalMode
 ------------
 Boolean (0 or 1); default: 0
