@@ -202,3 +202,11 @@ Wave
     // of being played, compared to the 1/4 (25%) chance that "loopA.wav" and "loopB.wav" have.
 }
 ```
+
+RedTeamWipeCausesWaveLoss
+-------------------------
+Boolean (0 or 1); default: 0
+
+If set to 1, then if all *non-bot* players on red team are dead at any point while this wave is running, the wave will be considered lost. (In other words: the moment a red-team wipe occurs, effects will occur that are effectively identical to if the bomb had been deployed.)
+
+Exception: if red team doesn't actually contain any human players at all, then this parameter will be ignored. (So an all-bot red team is effectively exempt from the rule.)
