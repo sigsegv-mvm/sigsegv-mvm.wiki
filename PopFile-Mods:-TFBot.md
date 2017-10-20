@@ -294,7 +294,14 @@ If set to 1, then the bot's AI will use the same threat prioritization logic tha
 
 Ordinarily, bots will take a number of factors into consideration when they are aware of multiple threats and need to choose one of them to shoot at. But if the bot has `WeaponRestrictions MeleeOnly` (or if this parameter is enabled), then the bot will *only* take into account which threat is closer and will skip the rest of the criteria; that is, the bot will simply target the closest threat. (However, note that bots at Hard skill level will *still* have a 50% chance to actually target the healer of the selected threat, if any; and bots at Expert skill will have a 100% chance to do so. That extra set of logic is applied after all the other considerations and is *not* skipped when `WeaponRestrictions MeleeOnly`, or this parameter, is in effect.)
 
-See the "Strategy: threat prioritization" section of my [TFBot skill level guide](http://steamcommunity.com/sharedfiles/filedetails/?id=572409016) for more information on the things that bots normally take into consideration when prioritizing threats.
+Some of the things that bots normally take into consideration when comparing threats include:
+* Prioritizing closer threats
+* Prioritizing sentries over players
+* If both threats are an "immediate threat" (is visible with a clear line-of-sight; and is either closer than 500 HU to the bot, is firing at the bot, is a sniper and is aiming roughly toward the bot, or is a medic or engineer and the bot is at Hard or Expert skill):
+  * Prioritizing spies over non-spies
+  * Prioritizing threats that are firing at the bot
+
+See the "Strategy: threat prioritization" section of my [TFBot skill level guide](http://steamcommunity.com/sharedfiles/filedetails/?id=572409016) for some additional information.
 
 Note that spy bots have a special threat prioritization override that they use when going in for a backstab; and sniper bots have a special threat prioritization override that they use in MvM when `tf_mvm_bot_sniper_target_by_dps` is enabled (and it is enabled by default). These overrides usually take precedence over the default threat prioritization logic, and the overrides themselves are *not affected* by this parameter. However, there are some cases where the overrides will fall back to the default logic, and in those cases, the default prioritization *is still affected* by this parameter.
 
