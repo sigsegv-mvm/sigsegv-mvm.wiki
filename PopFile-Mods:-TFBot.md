@@ -133,17 +133,17 @@ Block containing multiple sub-keys; see example below.
 
 Allows the mission author to override the world model of a particular weapon held by the bot.
 
-The `Slot` value is an integer which determines the weapon slot that will have its model overridden. Weapon slots are as follows:
-- 0: Primary
-- 1: Secondary
-- 2: Melee
-- 3: Grenade
-- 4: Building
-- 5: PDA
-- 6: Item1
-- 7: Item2
+The `Slot` value determines the weapon slot that will have its model overridden. Weapon slots can be specified as a slot number or as a slot name, as follows:
+- 0: "primary"
+- 1: "secondary"
+- 2: "melee"
+- 3: "utility"
+- 4: "building"
+- 5: "pda"
+- 6: "pda2"
 
-For the more obscure items (anything that's not primary/secondary/melee), look up the item in `items_game.txt` and check its `item_slot` value (*not* its `anim_slot` value, which is something different).
+For the more obscure items where you aren't exactly sure what its slot will be (i.e. anything that's not simply a 
+primary/secondary/melee), look up the item in `items_game.txt` and check its `item_slot` value (*not* its `anim_slot` value, which is something different).
 
 The `Model` value is a path to a model file.
 
