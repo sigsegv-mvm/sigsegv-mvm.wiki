@@ -158,14 +158,14 @@ TFBot
     // Make the bot's primary weapon look like a steak, regardless of what it actually is
     CustomWeaponModel [$SIGSEGV]
     {
-        Slot 0
+        Slot 0 // (or: Slot "Primary")
         Model "models/weapons/c_models/c_buffalo_steak/c_buffalo_steak.mdl"
     }
     
     // Make the bot's melee weapon look like a ham, regardless of what it actually is
     CustomWeaponModel [$SIGSEGV]
     {
-        Slot 2
+        Slot 2 // or: (Slot "Melee")
         Model "models/weapons/c_models/c_ham/c_ham.mdl"
     }
 }
