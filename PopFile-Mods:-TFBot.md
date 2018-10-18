@@ -95,7 +95,11 @@ This key can be used to override the bot's initial AI action. A maximum of one v
 Supported values:
 - `Action FetchFlag`: Makes the bot do the usual "get the flag or escort the flag carrier" type stuff. Useful for making battle-engineer/battle-medic/revolver-spy bots, since those classes are typically forced into their own special AI actions in MvM mode.
 - `Action PushToCapturePoint`: Similar to `FetchFlag`, except that this makes bots run to the bomb hatch first, as if they had `Attributes Aggressive`.
-- `Action Mobber`: A custom AI action developed by me, which makes bots chase down and "mob" enemies while essentially ignoring the objective.
+- `Action Mobber`: A custom AI action developed by me, which makes bots chase down and "mob" enemies while essentially ignoring the objective. Bot spawned with this action will implicitly be given the equivalent of `Attributes IgnoreFlag`: their AI will not be compelled to go fetch the flag if it's been on the ground for more than 10 seconds, and if they inadvertently touch the flag for any reason, they will not pick it up.
+
+The game normally makes all MvM engineer bots (regardless of how they were spawned; i.e. even if they don't have an `Objective`) ignore the flag completely from an AI perspective. So, they won't be compelled to go fetch the flag if it's been on the ground for more than 10 seconds; and if they do happen to pick up the flag for any reason, they will refuse to do any of the flag-delivery-related AI behaviors. This is bad for things like `Action FetchFlag`, because it means that battle-engineer bots would spawn and then just sit there and refuse to go get the flag or to run the flag in if they have it.
+
+So, I've modified this aspect of the game code such that if an MvM engineer bot is spawned with any of these custom `Action` values, their AI will *not* ignore the flag, and will act like any other bot when it comes to flag-related matters. (But of course, if the bot is also manually given `Attributes IgnoreFlag` or `SuppressTimedFetchFlag 1`, then it *will* have partial or full flag ignorance, as you would expect.)
 
 ItemColor
 ---------
@@ -304,6 +308,21 @@ Some of the things that bots normally take into consideration when comparing thr
 See the "Strategy: threat prioritization" section of my [TFBot skill level guide](http://steamcommunity.com/sharedfiles/filedetails/?id=572409016) for some additional information.
 
 Note that spy bots have a special threat prioritization override that they use when going in for a backstab; and sniper bots have a special threat prioritization override that they use in MvM when `tf_mvm_bot_sniper_target_by_dps` is enabled (and it is enabled by default). These overrides usually take precedence over the default threat prioritization logic, and the overrides themselves are *not affected* by this parameter. However, there are some cases where the overrides will fall back to the default logic, and in those cases, the default prioritization *is still affected* by this parameter.
+
+SuppressTimedFetchFlag
+----------------------
+Boolean (0 or 1); default: 0
+
+If set to 1, then the bot AI's typical desire to stop what it's doing and go pick up the flag if it's been on the ground for 10+ seconds will be suppressed, and the bot will instead simply continue doing whatever it's doing. (In slightly more technical terms, the `CTFBotScenarioMonitor` AI will be prevented from doing a `SuspendFor` transition to `CTFBotFetchFlag`, which is the behavior that makes the bot stop what it's currently doing and go chase down the dropped flag.)
+
+Note that bots with `Attributes IgnoreFlag`, and bots with any `Objective`, are already exempt from the 10-second-automatic-switch-to-FetchFlag logic, and so those bots do not need this parameter and will be totally unaffected by it anyway.
+
+Keep in mind that `Attributes IgnoreFlag` does all three of the following things:
+- Suppresses the automatic AI switch to `FetchFlag` behavior after the flag has been on the ground for more than 10 seconds
+- Prevents the bot from being able to pick up the flag even if it unintentionally touches it
+- Prevents the bot from switching to any flag-related AI behaviors if it does happen to pick up the flag (it will ignore the fact that it has the flag and will continue doing whatever it was previously doing)
+
+`SuppressTimedFetchFlag` only does the first of the three things listed above. So in other words: a bot with `SuppressTimedFetchFlag 1` won't be compelled to go get the flag if it's been on the ground for 10+ seconds; but it *can* pick up the flag by accident (by touching it); and if it *does* pick up the flag by accident, it *will* switch to the typical AI behaviors for delivering the flag to its destination.
 
 DropWeapon
 ----------
