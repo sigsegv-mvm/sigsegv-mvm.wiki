@@ -167,7 +167,7 @@ Skeleton
 --------
 Block containing multiple sub-keys; see example below.
 
-This provides a way to spawn a Halloween skeleton NPC (`tf_zombie`) during a wave, and it works almost exactly the same to the `HalloweenBoss` block documented above.
+This provides a way to spawn a Halloween skeleton NPC (`tf_zombie`) during a wave, and it works almost exactly the same as the `HalloweenBoss` block documented above.
 
 Each `Skeleton` block must specify which type of skeleton to spawn, via a `SkeletonType` key. Possible values are `Normal`, `King`, and `Small`.
 
@@ -181,7 +181,7 @@ Optionally, a `Skeleton` block may contain a `Lifetime` key, which specifies how
 
 Skeleton kings **will** drop rare spells when killed. This is the same as their ordinary non-MvM behavior.
 
-It's important to note that the wave will *not* end if any spawned skeletons are still alive after all of the non-support robots have been killed; the wave will continue until those skeletons are killed off. Skeletons which are still waiting for their pre-spawn delay do not count against ending the wave.
+It's important to note that the wave will *not* end if *any skeletons* are still alive after all of the non-support robots have been killed; the wave will continue until all skeletons are killed off. Skeletons which are still waiting for their pre-spawn delay do not count against ending the wave.
 
 **Example:**
 ```
