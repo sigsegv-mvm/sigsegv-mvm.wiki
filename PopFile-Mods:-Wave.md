@@ -98,11 +98,13 @@ Each `HalloweenBoss` block must specify which type of boss to spawn, via a `Boss
 
 Each `HalloweenBoss` block must specify where the boss should spawn, via a `Position` block. The `Position` block must contain `X`, `Y`, and `Z` parameters to indicate the desired spawn location coordinates.
 
-Optionally, a `HalloweenBoss` block may contain a `TeamNum` key, which specifies which team the boss should spawn as. If this key is not included, the boss will spawn on team `5` (the default neither-red-nor-blue team for Halloween bosses). For HHH and Merasmus, only team `5` is valid. However, in addition to team `5`, MONOCULUS may be spawned on team `2` (red) or team `3` (blue), which works similarly to the team-specific MONOCULUS variant that can be spawned by a spellbook with a rare spell.
+Optionally, a `HalloweenBoss` block may contain a `TeamNum` key, which specifies which team the boss should spawn as. If this key is not included, the boss will spawn on team `5` (the default neither-red-nor-blue team for Halloween NPCs). For HHH and Merasmus, only team `5` is valid. However, in addition to team `5`, MONOCULUS may be spawned on team `2` (red) or team `3` (blue), which works similarly to the team-specific MONOCULUS variant that can be spawned by a spellbook with a rare spell.
 
 Optionally, a `HalloweenBoss` block may contain a `Health` key, which overrides the boss's maximum/starting health. If this key is not included, the boss will use its normal code for computing the boss's health, which is based on the number of active players in the server. That code was not programmed with MvM mode in mind: it counts the total number of players on both red *and* blue teams, and includes bots, but excludes the number of players on the spectator team (note that inactive MvM robots are frequently, but not always, on the spectator team). As a result, the "number of players" it determines will be effectively random, resulting in an accordingly random amount of health. So it is highly recommended to manually set a fixed health amount for the boss via the `Health` key. (Refer to the TF wiki for information on boss health values and the number-of-player formulas used to determine them.)
 
 Optionally, a `HalloweenBoss` block may contain a `Delay` key, which specifies the initial delay between the start of the wave and when the boss should spawn. Omitting this key is equivalent to specifying a `Delay` value of `0.0`, which causes the boss to spawn immediately when the wave starts.
+
+Optionally, a `HalloweenBoss` block for MONOCULUS may contain a `Lifetime` key, which specifies how long the boss will stick around for before leaving. Omitting this key results in a boss with an unlimited lifetime.
 
 It's important to note that the wave will *not* end if any spawned bosses are still alive after all of the non-support robots have been killed; the wave will continue until those bosses are killed off. Bosses which are still waiting for their pre-spawn delay do not count against ending the wave.
 
@@ -155,6 +157,66 @@ Wave
         TeamNum     2  // <-- Spawn on team 2 (red team: only attack blue players)
         Health   5000  // <-- Spawn with 5000 max health
         Delay  120.00  // <-- Spawn 120.00 seconds after the wave starts
+    }
+    
+    // ...
+}
+```
+
+Skeleton
+--------
+Block containing multiple sub-keys; see example below.
+
+This provides a way to spawn a Halloween skeleton NPC (`tf_zombie`) during a wave, and it works almost exactly the same to the `HalloweenBoss` block documented above.
+
+Each `Skeleton` block must specify which type of skeleton to spawn, via a `SkeletonType` key. Possible values are `Normal`, `King`, and `Small`.
+
+Each `Skeleton` block must specify where the skeleton should spawn, via a `Position` block. The `Position` block must contain `X`, `Y`, and `Z` parameters to indicate the desired spawn location coordinates.
+
+Optionally, a `Skeleton` block may contain a `TeamNum` key, which specifies which team the skeleton should spawn as. If this key is not included, the skeleton will spawn on team `5` (the default neither-red-nor-blue team for Halloween NPCs). Only teams `2` (red), `3` (blue), and `5` (green) are valid. The red- and blue-team skeletons behave similarly to the team-specific skeletons that can be spawned by a spellbook spell (they only attack the other team); and green-team skeletons attack enemies on both red and blue teams.
+
+Optionally, a `Skeleton` block may contain a `Delay` key, which specifies the initial delay between the start of the wave and when the skeleton should spawn. Omitting this key is equivalent to specifying a `Delay` value of `0.0`, which causes the skeleton to spawn immediately when the wave starts.
+
+Optionally, a `Skeleton` block may contain a `Lifetime` key, which specifies how long the skeleton will stick around for before leaving. Omitting this key results in a skeleton with an unlimited lifetime.
+
+Skeleton kings **will** drop rare spells when killed. This is the same as their ordinary non-MvM behavior.
+
+It's important to note that the wave will *not* end if any spawned skeletons are still alive after all of the non-support robots have been killed; the wave will continue until those skeletons are killed off. Skeletons which are still waiting for their pre-spawn delay do not count against ending the wave.
+
+**Example:**
+```
+Wave
+{
+    // ...
+    
+    // Spawn a Skeleton King immediately when the wave starts
+    Skeleton [$SIGSEGV]
+    {
+        SkeletonType "King"
+        Position
+        {
+            X "666.66" // 
+            Y "666.66" // <-- Spawn at this X/Y/Z location
+            Z "666.66" // 
+        }
+        TeamNum    5   // <-- Spawn on team 5 (attack red and blue players; green skin)
+        Delay   0.00   // <-- Spawn 0.00 seconds after the wave starts
+    }
+    
+    // Spawn a blue-team-friendly Skeleton 1 minute after the wave starts
+    // And limit it to a lifetime of 30 seconds 
+    Skeleton [$SIGSEGV]
+    {
+        SkeletonType "Normal"
+        Position
+        {
+            X "666.66" // 
+            Y "666.66" // <-- Spawn at this X/Y/Z location
+            Z "666.66" // 
+        }
+        TeamNum      3  // <-- Spawn on team 3 (blue team: only attack red players; blue skin)
+        Delay    60.00  // <-- Spawn 60.00 seconds after the wave starts
+        Lifetime 30.00  // <-- Despawn 90.00 seconds after the wave starts (if not already killed by then)
     }
     
     // ...
